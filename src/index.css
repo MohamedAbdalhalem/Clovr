@@ -1,0 +1,120 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: "Jost", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Bodoni Moda", Georgia, "Times New Roman", serif;
+  --color-canvas: var(--canvas);
+  --color-raised: var(--raised);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-signal: var(--signal);
+  --color-brand: #551c29;
+  --color-cream: #f4f0e8;
+}
+
+:root {
+  color-scheme: light;
+  --canvas: #f4f0e8;
+  --raised: #e9e5de;
+  --ink: #1c1416;
+  --muted: #6d5b57;
+  --line: rgba(85, 28, 41, 0.16);
+  --accent: #551c29;
+  --accent-ink: #f4f0e8;
+  --signal: #551c29;
+}
+
+.dark {
+  color-scheme: dark;
+  --canvas: #110c0d;
+  --raised: #1d1517;
+  --ink: #f4f0e8;
+  --muted: #cbbab3;
+  --line: rgba(244, 240, 232, 0.14);
+  --accent: #f4f0e8;
+  --accent-ink: #551c29;
+  --signal: #e7c9cd;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+.clovr-page {
+  background-image: radial-gradient(
+    circle at 12% 8%,
+    color-mix(in srgb, var(--signal) 7%, transparent),
+    transparent 22rem
+  );
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.eyebrow::before {
+  content: "";
+  width: 2.25rem;
+  height: 1px;
+  background: currentColor;
+}
+
+.hero-figure {
+  overflow: hidden;
+  border: 0.75rem solid color-mix(in srgb, var(--raised) 65%, transparent);
+  outline: 1px solid var(--line);
+  box-shadow: 0 24px 55px -38px rgba(85, 28, 41, 0.8);
+}
+
+.tone-card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 0.125rem;
+  transition: border-color 180ms ease, transform 180ms ease;
+}
+
+.tone-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(85, 28, 41, 0.35);
+}
+
+::selection {
+  background: #551c29;
+  color: #f4f0e8;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
